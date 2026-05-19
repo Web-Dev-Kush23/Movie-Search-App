@@ -1,36 +1,267 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🎬 Movie Search App
 
-## Getting Started
+A modern and responsive **Movie Search Application** built using **Next.js, React.js, Axios, and TMDB API**.  
 
-First, run the development server:
+This application allows users to search for movies, view movie details, ratings, posters, release dates, and more using data fetched from **The Movie Database (TMDB) API**.
+
+# 🚀 Features
+
+- 🔍 Search Movies by Name
+- 🎬 View Movie Details
+- ⭐ Movie Ratings & Popularity
+- 🖼️ Display Movie Posters
+- 📅 Release Date Information
+- ⚡ Fast API Integration using Axios
+- 📱 Fully Responsive UI
+- 🌐 Dynamic Data Fetching from TMDB API
+
+# 🛠️ Tech Stack
+
+## Frontend
+- **Next.js**
+- **React.js**
+- **JavaScript**
+- **CSS / Tailwind CSS**
+
+## API & Networking
+- **Axios**
+- **TMDB API**
+
+# 📂 Project Structure
+
+```bash
+movie-search-app/
+│
+├── app/
+│   ├── page.js
+│   └── movie/[id]/page.js
+│
+├── services/
+│   └── movie-api-service.js
+│
+├── components/
+│   ├── MovieCard.js
+│   ├── SearchBar.js
+│   └── Loader.js
+│
+├── public/
+├── styles/
+├── .env.local
+├── package.json
+└── README.md
+```
+
+# ⚙️ Installation & Setup
+
+## 1️⃣ Clone the Repository
+
+```bash
+git clone https://github.com/your-username/movie-search-app.git
+```
+
+## 2️⃣ Navigate to Project Folder
+
+```bash
+cd movie-search-app
+```
+
+## 3️⃣ Install Dependencies
+
+```bash
+npm install
+```
+
+# 🔐 TMDB API Setup
+
+This project uses the **TMDB API** for fetching movie data.
+
+## ✅ Step 1 — Create TMDB Account
+
+Visit:
+
+:contentReference[oaicite:0]{index=0}
+
+Create a free account.
+
+## ✅ Step 2 — Generate API Access Token
+
+Go to:
+
+:contentReference[oaicite:1]{index=1}
+
+Generate:
+
+- API Key
+- Read Access Token (Bearer Token)
+
+## ✅ Step 3 — Create `.env.local`
+
+Create a file in the root directory:
+
+```bash
+.env.local
+```
+
+Add:
+
+```env
+NEXT_PUBLIC_MOVIE_API_URL=https://api.themoviedb.org/3
+
+NEXT_PUBLIC_MOVIE_API_TOKEN=your_tmdb_bearer_token
+```
+
+## ✅ Step 4 — Restart Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+# ▶️ Run the Application
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Application runs on:
 
-## Learn More
+```bash
+http://localhost:3000
+```
 
-To learn more about Next.js, take a look at the following resources:
+# 🔗 API Integration Example
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## `movie-api-service.js`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+```js
+import axios from "axios";
 
-## Deploy on Vercel
+const BASE_URL = process.env.NEXT_PUBLIC_MOVIE_API_URL;
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+const TOKEN = process.env.NEXT_PUBLIC_MOVIE_API_TOKEN;
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+const searchMovies = (searchValue) => {
+
+  return axios.get(
+    `${BASE_URL}/search/movie`,
+    {
+      params: {
+        query: searchValue,
+      },
+
+      headers: {
+        accept: "application/json",
+        Authorization: `Bearer ${TOKEN}`,
+      },
+    }
+  );
+};
+
+export default {
+  searchMovies,
+};
+```
+
+# 📸 Screenshots
+
+Add screenshots here.
+
+```md
+![Home Page](./screenshots/home.png)
+![Movie Search](./screenshots/search.png)
+![Movie Details](./screenshots/details.png)
+```
+
+# 📌 Functionalities
+
+## 🔍 Search Movies
+Users can search movies dynamically using movie titles.
+
+## 🎬 Movie Details
+View detailed movie information including:
+- Title
+- Rating
+- Release Date
+- Overview
+- Poster
+
+## ⚡ Real-Time API Calls
+Movie data is fetched dynamically from TMDB API using Axios.
+
+# 🌐 API Endpoints Used
+
+## Search Movies
+
+```bash
+GET /search/movie
+```
+
+## Get Movie Details
+
+```bash
+GET /movie/{movie_id}
+```
+
+# 🧠 Concepts Used
+
+- React Hooks
+- useState
+- useEffect
+- Axios API Calls
+- Environment Variables
+- Dynamic Routing in Next.js
+- Client Components
+- API Authentication
+
+# 📌 Future Enhancements
+
+- ✅ Trending Movies Section
+- ✅ Pagination
+- ✅ Debounced Search
+- ✅ Watchlist Feature
+- ✅ Dark Mode
+- ✅ Genre Filtering
+- ✅ Skeleton Loading UI
+- ✅ Authentication
+
+# 🚀 Deployment
+
+Deploy easily on:
+
+- Vercel
+- Netlify
+
+# 🛡️ Security Note
+
+⚠️ Never commit `.env.local` to GitHub.
+
+Add to `.gitignore`:
+
+```bash
+.env.local
+```
+
+
+# 🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit changes
+4. Push to branch
+5. Open Pull Request
+
+# 📄 License
+
+This project is licensed under the MIT License.
+
+
+# 👨‍💻 Author
+
+**Himanshu Kushwaha**
+
+- GitHub: https://github.com/Web-Dev-Kush23
+- LinkedIn: https://linkedin.com/in/himanshu-kushwaha-fullstack
+---
+
+⭐ If you like this project, don't forget to star the repository!
